@@ -5,7 +5,7 @@ Tetris State Vision read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This portable Windows (64-bit) release is version `0.5.0`. It comes as
+This portable Windows (64-bit) release is version `0.6.0`. It comes as
 a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
 (`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
 vision part, search engine and built web page, so you do not need to install
@@ -64,7 +64,8 @@ Later starts are usually quicker.
   team rather than bypassing policy.
 - The app runs a local server at `127.0.0.1` and listens only on this PC.
   Your screenshots are not uploaded. Network access is used only when you
-  click **Check for vision update** or **Check for app update** (GitHub).
+  click **Check for vision update**, **Check for app update**, or
+  **Install update** (GitHub).
 - **Installer data folders:** the installer keeps logs, vision updates,
   search runs and the app window's local page data under
   `%LOCALAPPDATA%\com.tetrguide.analyzer\`. Vision updates install there, so
@@ -101,11 +102,15 @@ already in use, stop the other copy or choose another port.
 
 ## Updating
 
-- **App (installer):** click **Check for app update** in the App update box (or
-  visit the releases page). Download the new installer, close the app, run the
-  installer and start the app again. Your data and settings stay in place. If
-  the button offers only a zip, use the zip steps below. There is no automatic
-  in-place updater yet.
+- **App (installer):** click **Check for app update** in the App update box.
+  If a newer version is available, click **Install update**. The app downloads
+  the official installer, checks its size and SHA-256, closes itself, runs the
+  installer and starts the new version. Your data and settings stay in place.
+  If the in-app update cannot start, the button changes to **Open download
+  page** and opens the official GitHub release download in your browser; you
+  can also download the installer from the releases page and run it yourself.
+  If the button offers only a zip, use the zip steps below. There is no
+  background automatic update.
 - **App (portable zip):** download the new zip, close the app, extract the new
   release and replace the folder with the new one. Use the same port so the
   browser keeps its storage for this app.
