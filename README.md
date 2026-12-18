@@ -18,10 +18,12 @@ Python, Node.js or a browser extension.
    <https://github.com/sieradni/tetrguide-releases/releases/latest>.
 2. **Installer:** run `tetrguide-<version>-win-x64-setup.exe`. It installs for
    your user only (no administrator prompt), adds a Start Menu shortcut and
-   starts the desktop app. The app opens its own window, usually at
-   <http://127.0.0.1:8000/>. If another program is using port 8000, the app
-   picks another free local port by itself. Port 8000 stays preferred so its
-   update notice stays in the same place.
+   starts the desktop app. The app opens its own window. It runs its local
+   server on port 8000 when that port is free, and picks another free local
+   port when port 8000 is busy, so another program does not stop the app. The
+   window always uses the same app address, so its update notice and
+   browser-stored settings stay across restarts. Clicking the app again
+   brings the open window forward instead of starting a second copy.
    **Portable zip:** extract the whole zip first (right-click, **Extract All...**),
    open the extracted `tetrguide-<version>` folder and double-click `start.bat`.
    Keep the black console window open while you use it. The page opens in your
@@ -63,9 +65,10 @@ Later starts are usually quicker.
 - The app runs a local server at `127.0.0.1` and listens only on this PC.
   Your screenshots are not uploaded. Network access is used only when you
   click **Check for vision update** or **Check for app update** (GitHub).
-- **Installer data folders:** the installer keeps logs, vision updates and
-  search runs under `%LOCALAPPDATA%\com.tetrguide.analyzer\`. Vision updates
-  install there, so the installed app folder can stay read-only.
+- **Installer data folders:** the installer keeps logs, vision updates,
+  search runs and the app window's local page data under
+  `%LOCALAPPDATA%\com.tetrguide.analyzer\`. Vision updates install there, so
+  the installed app folder can stay read-only.
 - The portable zip keeps vision updates under its own `vision\` folder; keep
   that folder writable.
 
