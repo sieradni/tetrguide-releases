@@ -1,12 +1,3 @@
-<!--
-  User-facing README. scripts/build_payload.py renders this file (replacing
-  the VERSION placeholder with the contents of VERSION) and
-  scripts/build_release.py publishes it as README.md at the root of the public
-  releases repo (sieradni/tetrguide-releases). It is not copied into the
-  release zip or uploaded as a release asset. Edit this source file, not the
-  published copy.
--->
-
 # Tetris Position Analyzer
 
 Analyze TETR.IO screenshots locally: load a screenshot of your game, let
