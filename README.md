@@ -1,11 +1,11 @@
-# Tetris Position Analyzer
+# tetrguide
 
 Analyze TETR.IO screenshots locally: load a screenshot of your game, let
-Tetris State Vision read the board, next queue, hold and active piece, then
+TSV read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This portable Windows (64-bit) release is version `0.6.0`. It comes as
+This portable Windows (64-bit) release is version `0.7.0`. It comes as
 a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
 (`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
 vision part, search engine and built web page, so you do not need to install
@@ -63,9 +63,9 @@ Later starts are usually quicker.
   restricts app execution, the app may not start on a managed PC; ask your IT
   team rather than bypassing policy.
 - The app runs a local server at `127.0.0.1` and listens only on this PC.
-  Your screenshots are not uploaded. Network access is used only when you
-  click **Check for vision update**, **Check for app update**, or
-  **Install update** (GitHub).
+  Your screenshots are not uploaded. Network access is used only for the
+  automatic update checks when the app starts, the manual **Check for vision
+  update** / **Check for app update** buttons, and **Install update** (GitHub).
 - **Installer data folders:** the installer keeps logs, vision updates,
   search runs and the app window's local page data under
   `%LOCALAPPDATA%\com.tetrguide.analyzer\`. Vision updates install there, so
@@ -102,21 +102,24 @@ already in use, stop the other copy or choose another port.
 
 ## Updating
 
-- **App (installer):** click **Check for app update** in the App update box.
-  If a newer version is available, click **Install update**. The app downloads
-  the official installer, checks its size and SHA-256, closes itself, runs the
-  installer and starts the new version. Your data and settings stay in place.
-  If the in-app update cannot start, the button changes to **Open download
-  page** and opens the official GitHub release download in your browser; you
-  can also download the installer from the releases page and run it yourself.
-  If the button offers only a zip, use the zip steps below. There is no
-  background automatic update.
-- **App (portable zip):** download the new zip, close the app, extract the new
-  release and replace the folder with the new one. Use the same port so the
-  browser keeps its storage for this app.
-- **Vision part:** click **Check for vision update** in the Vision part box.
-  If a newer part is available, click **Install**; it goes into the writable
-  vision folder and is used on the next screenshot.
+- **App (installer):** the app checks for a newer release automatically when
+  it starts. When an update is available, a prominent banner at the top of the
+  page names the new version; click its **Install update** button. You can also
+  click **Check for app update** in the App update box at any time. The app
+  downloads the official installer, checks its size and SHA-256, closes itself,
+  runs the installer and starts the new version. Your data and settings stay in
+  place. If the in-app update cannot start, the button changes to **Open
+  download page** and opens the official GitHub release download in your
+  browser; you can also download the installer from the releases page and run
+  it yourself. Updates never install without your click.
+- **App (portable zip):** the same banner names a newer version and offers the
+  download. Download the new zip, close the app, extract the new release and
+  replace the folder with the new one. Use the same port so the browser keeps
+  its storage for this app.
+- **Vision part:** the app also checks the vision part automatically when it
+  starts. Click **Install** in the Vision part box when a newer part is
+  available; it goes into the writable vision folder and is used on the next
+  screenshot. You can also click **Check for vision update** at any time.
 
 ## Troubleshooting
 
@@ -124,7 +127,7 @@ already in use, stop the other copy or choose another port.
 | --- | --- |
 | A black window flashes and disappears, or nothing happens | Extract the *whole* zip first, then run `start.bat` from the extracted folder. To see the error text, open Command Prompt in that folder and run `start.bat` there. |
 | "Windows protected your PC" | The build is unsigned. If you downloaded it from the official releases page, choose **More info** then **Run anyway**. Otherwise close it and download again from the official page. |
-| The window says port 8000 is already in use | The installed app normally picks another free port by itself. This message means `TETRIS_PORT` pinned a busy port or startup failed: close the other copy of the app, or unset or change `TETRIS_PORT`. For the portable zip run `start.bat --port 8123` and open <http://localhost:8123/>. |
+| The window says port 8000 is already in use | The installed app normally picks another free port by itself. This message means `TETRGUIDE_PORT` pinned a busy port or startup failed: close the other copy of the app, or unset or change `TETRGUIDE_PORT`. For the portable zip run `start.bat --port 8123` and open <http://localhost:8123/>. |
 | **Parse board** fails, or the page says vision is unavailable | Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) from the link above, then close and restart `start.bat`. If Windows Security protected or quarantined a file, restore it only when you are sure the zip came from the official release page. |
 | The page does not open | Keep the console window open and open <http://localhost:8000/> manually. Check the console for an error. |
 | A vision update fails to install | Move the folder to a normal user folder that you can write to (not Program Files or a read-only location), then try again. |
@@ -137,11 +140,11 @@ window, your Windows version and the build version from the page header.
 
 - `start.bat` and `start.sh`: launchers (use `start.bat` on Windows).
 - `python\`: bundled Python runtime and packages.
-- `vision\`: the Tetris State Vision part (`tetris-state-vision\<version>\`).
+- `vision\`: the TSV part (`tsv\<version>\`).
 - `engines\`, `backend\`, `frontend\`, `data\`: search engine, API, built
   page and value models.
 - `docs\CHANGELOG.md`: release notes for this and earlier versions.
 - `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`: licenses and attributions.
 - `VERSION`: the build version shown in the page header.
 
-This build is Tetris Position Analyzer for Windows x64.
+This build is tetrguide for Windows x64.
