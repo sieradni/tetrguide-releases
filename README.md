@@ -18,9 +18,10 @@ Python, Node.js or a browser extension.
    <https://github.com/sieradni/tetrguide-releases/releases/latest>.
 2. **Installer:** run `tetrguide-<version>-win-x64-setup.exe`. It installs for
    your user only (no administrator prompt), adds a Start Menu shortcut and
-   starts the desktop app. The app opens its own window at
-   <http://127.0.0.1:8000/>. Keep the other copy closed: the app uses port 8000
-   so its saved settings and update notice stay in the same place.
+   starts the desktop app. The app opens its own window, usually at
+   <http://127.0.0.1:8000/>. If another program is using port 8000, the app
+   picks another free local port by itself. Port 8000 stays preferred so its
+   update notice stays in the same place.
    **Portable zip:** extract the whole zip first (right-click, **Extract All...**),
    open the extracted `tetrguide-<version>` folder and double-click `start.bat`.
    Keep the black console window open while you use it. The page opens in your
@@ -115,7 +116,7 @@ already in use, stop the other copy or choose another port.
 | --- | --- |
 | A black window flashes and disappears, or nothing happens | Extract the *whole* zip first, then run `start.bat` from the extracted folder. To see the error text, open Command Prompt in that folder and run `start.bat` there. |
 | "Windows protected your PC" | The build is unsigned. If you downloaded it from the official releases page, choose **More info** then **Run anyway**. Otherwise close it and download again from the official page. |
-| The window says port 8000 is already in use | Close the other copy of the app. For the portable zip you can also run `start.bat --port 8123` and open <http://localhost:8123/>; the installer reads `TETRIS_PORT` instead. |
+| The window says port 8000 is already in use | The installed app normally picks another free port by itself. This message means `TETRIS_PORT` pinned a busy port or startup failed: close the other copy of the app, or unset or change `TETRIS_PORT`. For the portable zip run `start.bat --port 8123` and open <http://localhost:8123/>. |
 | **Parse board** fails, or the page says vision is unavailable | Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) from the link above, then close and restart `start.bat`. If Windows Security protected or quarantined a file, restore it only when you are sure the zip came from the official release page. |
 | The page does not open | Keep the console window open and open <http://localhost:8000/> manually. Check the console for an error. |
 | A vision update fails to install | Move the folder to a normal user folder that you can write to (not Program Files or a read-only location), then try again. |
