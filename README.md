@@ -1,2 +1,147 @@
-# tetrguide-releases
-tetrguide releases: portable builds, release feed and notes only
+<!--
+  User-facing README. scripts/build_payload.py renders this file (replacing
+  the VERSION placeholder with the contents of VERSION) and
+  scripts/build_release.py publishes it as README.md at the root of the public
+  releases repo (sieradni/tetrguide-releases). It is not copied into the
+  release zip or uploaded as a release asset. Edit this source file, not the
+  published copy.
+-->
+
+# Tetris Position Analyzer
+
+Analyze TETR.IO screenshots locally: load a screenshot of your game, let
+Tetris State Vision read the board, next queue, hold and active piece, then
+rank the best next placements or search for setup sequences with visual plans.
+No account is needed, and your screenshots stay on your PC.
+
+This portable Windows (64-bit) release is version `0.5.0`. It comes as
+a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
+(`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
+vision part, search engine and built web page, so you do not need to install
+Python, Node.js or a browser extension.
+
+## Start here
+
+1. **Download** the installer (recommended) or the zip from the official
+   releases page:
+   <https://github.com/sieradni/tetrguide-releases/releases/latest>.
+2. **Installer:** run `tetrguide-<version>-win-x64-setup.exe`. It installs for
+   your user only (no administrator prompt), adds a Start Menu shortcut and
+   starts the desktop app. The app opens its own window at
+   <http://127.0.0.1:8000/>. Keep the other copy closed: the app uses port 8000
+   so its saved settings and update notice stay in the same place.
+   **Portable zip:** extract the whole zip first (right-click, **Extract All...**),
+   open the extracted `tetrguide-<version>` folder and double-click `start.bat`.
+   Keep the black console window open while you use it. The page opens in your
+   browser at <http://localhost:8000/>.
+3. On the **Screenshot** tab, drop a PNG or JPEG screenshot onto the page, use
+   **Choose screenshot**, or paste one with Ctrl+V, then click **Parse board**.
+   Fix anything the vision reader was unsure about in the review bar or on the
+   board, then click **Rank next placements** or **Find setup sequences** on
+   the **Rank & settings** tab. The default settings work out of the box;
+   player profiles are optional.
+
+The first start can take a few seconds while Windows scans the new files.
+Later starts are usually quicker.
+
+## Requirements
+
+- Windows 10 or 11 (64-bit). The installer needs the Microsoft Edge WebView2
+  Runtime; if it is missing, the installer downloads and installs it. The
+  portable zip uses your current browser (Edge, Chrome or Firefox).
+- About 1.5 GB of free disk space (the zip is about 300 MB; the extracted
+  folder or installed app is about 1 GB, plus any optional vision updates).
+- **Microsoft Visual C++ 2015-2022 Redistributable (x64)** if it is not
+  already installed. Screenshot parsing uses native libraries that need it.
+  The app still starts without it, but **Parse board** reports that vision is
+  unavailable. Download it from Microsoft:
+  <https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist>
+  (choose the x64 redistributable), then restart the app.
+
+## First-run notes
+
+- **Windows may warn you.** This build is not code-signed yet, so Microsoft
+  Defender SmartScreen may say "Windows protected your PC". If you downloaded
+  the installer or zip from the official releases page, choose **More info**
+  and then **Run anyway**. Do not disable your security software.
+- Security software may scan the newly installed or extracted files, so the
+  first start can be slow. If your organization blocks unsigned programs or
+  restricts app execution, the app may not start on a managed PC; ask your IT
+  team rather than bypassing policy.
+- The app runs a local server at `127.0.0.1` and listens only on this PC.
+  Your screenshots are not uploaded. Network access is used only when you
+  click **Check for vision update** or **Check for app update** (GitHub).
+- **Installer data folders:** the installer keeps logs, vision updates and
+  search runs under `%LOCALAPPDATA%\com.tetrguide.analyzer\`. Vision updates
+  install there, so the installed app folder can stay read-only.
+- The portable zip keeps vision updates under its own `vision\` folder; keep
+  that folder writable.
+
+## Using the app
+
+- **Screenshot tab:** load an image and click **Parse board**. The review bar
+  and editable board let you correct anything the vision reader was unsure
+  about. You can also decode a fumen or blueprint link in **Decode a link**
+  without a screenshot.
+- **Rank & settings tab:** choose a player profile if you want a different
+  search style, or keep the defaults. **Rank next placements** scores the next
+  move; **Find setup sequences** searches further ahead and takes longer.
+  **Stop** cancels a running search.
+- **Stopping:** in the installed app, close the app window. If a search is
+  running, the app asks before cancelling it and closing. In the portable zip,
+  close the black console window or press Ctrl+C in it. Closing the browser
+  tab alone leaves the local server running.
+
+### Options
+
+Open Command Prompt in the extracted folder (for example, type `cmd` in the
+folder's address bar and press Enter), then run:
+
+    start.bat --port 8123
+    start.bat --no-open
+
+`--port` listens on another port (open <http://localhost:8123/> in that case)
+and `--no-open` does not open the browser automatically. If port 8000 is
+already in use, stop the other copy or choose another port.
+
+## Updating
+
+- **App (installer):** click **Check for app update** in the App update box (or
+  visit the releases page). Download the new installer, close the app, run the
+  installer and start the app again. Your data and settings stay in place. If
+  the button offers only a zip, use the zip steps below. There is no automatic
+  in-place updater yet.
+- **App (portable zip):** download the new zip, close the app, extract the new
+  release and replace the folder with the new one. Use the same port so the
+  browser keeps its storage for this app.
+- **Vision part:** click **Check for vision update** in the Vision part box.
+  If a newer part is available, click **Install**; it goes into the writable
+  vision folder and is used on the next screenshot.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| A black window flashes and disappears, or nothing happens | Extract the *whole* zip first, then run `start.bat` from the extracted folder. To see the error text, open Command Prompt in that folder and run `start.bat` there. |
+| "Windows protected your PC" | The build is unsigned. If you downloaded it from the official releases page, choose **More info** then **Run anyway**. Otherwise close it and download again from the official page. |
+| The window says port 8000 is already in use | Close the other copy of the app. For the portable zip you can also run `start.bat --port 8123` and open <http://localhost:8123/>; the installer reads `TETRIS_PORT` instead. |
+| **Parse board** fails, or the page says vision is unavailable | Install the Microsoft Visual C++ 2015-2022 Redistributable (x64) from the link above, then close and restart `start.bat`. If Windows Security protected or quarantined a file, restore it only when you are sure the zip came from the official release page. |
+| The page does not open | Keep the console window open and open <http://localhost:8000/> manually. Check the console for an error. |
+| A vision update fails to install | Move the folder to a normal user folder that you can write to (not Program Files or a read-only location), then try again. |
+| Files seem to be missing or the page cannot be found | Delete the extracted folder, extract the whole zip again (right-click, then **Extract All...**), and start `start.bat` from the new folder. |
+
+If you report a problem, include any error text shown in the app or console
+window, your Windows version and the build version from the page header.
+
+## What is in this folder
+
+- `start.bat` and `start.sh`: launchers (use `start.bat` on Windows).
+- `python\`: bundled Python runtime and packages.
+- `vision\`: the Tetris State Vision part (`tetris-state-vision\<version>\`).
+- `engines\`, `backend\`, `frontend\`, `data\`: search engine, API, built
+  page and value models.
+- `docs\CHANGELOG.md`: release notes for this and earlier versions.
+- `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`: licenses and attributions.
+- `VERSION`: the build version shown in the page header.
+
+This build is Tetris Position Analyzer for Windows x64.
