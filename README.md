@@ -5,7 +5,7 @@ TSV read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This portable Windows (64-bit) release is version `0.7.1`. It comes as
+This portable Windows (64-bit) release is version `0.8.0`. It comes as
 a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
 (`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
 vision part, search engine and built web page, so you do not need to install
