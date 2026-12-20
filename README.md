@@ -5,7 +5,7 @@ TSV read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This portable Windows (64-bit) release is version `0.8.0`. It comes as
+This portable Windows (64-bit) release is version `0.9.0`. It comes as
 a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
 (`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
 vision part, search engine and built web page, so you do not need to install
@@ -32,7 +32,7 @@ Python, Node.js or a browser extension.
    **Choose screenshot**, or paste one with Ctrl+V, then click **Parse board**.
    Fix anything the vision reader was unsure about in the review bar or on the
    board, then click **Rank next placements** or **Find setup sequences** on
-   the **Rank & settings** tab. The default settings work out of the box;
+   the **Position & rank** tab. The default settings work out of the box;
    player profiles are optional.
 
 The first start can take a few seconds while Windows scans the new files.
@@ -79,7 +79,7 @@ Later starts are usually quicker.
   and editable board let you correct anything the vision reader was unsure
   about. You can also decode a fumen or blueprint link in **Decode a link**
   without a screenshot.
-- **Rank & settings tab:** choose a player profile if you want a different
+- **Position & rank tab:** choose a player style if you want a different
   search style, or keep the defaults. **Rank next placements** scores the next
   move; **Find setup sequences** searches further ahead and takes longer.
   **Stop** cancels a running search.
