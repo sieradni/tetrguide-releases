@@ -1,0 +1,147 @@
+# Builds tetrguide for Windows and macOS from one source version.
+#
+# Trial (default): builds and checks both apps, keeps nothing.
+# Draft: also puts both apps and feed.json in a draft release. Only people with
+# write access can see a draft, and nobody gets it until someone presses
+# Publish on the releases page.
+#
+# The source repository is private. SOURCE_DEPLOY_KEY is a read-only key for
+# it. This log is public, so the build script prints step names and results,
+# not full output, and no build is stored as a workflow artifact.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Source branch, tag or full commit
+        required: true
+        default: macos-release
+      draft:
+        description: Create a draft release (off = trial build only)
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: sieradni/tetrguide
+
+jobs:
+  plan:
+    name: Pick the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+      version: ${{ steps.pick.outputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+      - id: pick
+        run: |
+          version=$(tr -d '[:space:]' < VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::VERSION is not x.y.z"; exit 1; }
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Building $version"
+      - name: Open the draft
+        if: inputs.draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.pick.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::A release or draft for v$VERSION already exists. Raise VERSION, or delete the old draft."
+            exit 1
+          fi
+          gh release create "v$VERSION" --draft --title "tetrguide $VERSION" --notes "Build in progress."
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: plan
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-2025 }
+          - { name: macOS, os: macos-15 }
+    defaults:
+      run:
+        shell: bash
+        working-directory: src
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.plan.outputs.sha }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          path: src
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: "3.14" }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version: "22" }
+      - name: Build and check
+        run: python scripts/release_ci.py
+      - name: Add to the draft
+        if: inputs.draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          shopt -s nullglob
+          files=(dist/release/tetrguide-"$VERSION"-*.exe dist/release/tetrguide-"$VERSION"-*.zip dist/release/tetrguide-"$VERSION"-*.dmg)
+          (( ${#files[@]} > 0 )) || { echo "::error::nothing to upload"; exit 1; }
+          gh release upload "v$VERSION" "${files[@]}"
+
+  finish:
+    name: Complete the draft
+    needs: [plan, build]
+    if: ${{ !cancelled() && inputs.draft && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Remove the draft of a failed build
+        if: needs.build.result != 'success'
+        run: |
+          [ "$(gh release view "v$VERSION" --json isDraft --jq .isDraft)" = "true" ] || exit 1
+          gh release delete "v$VERSION" --yes
+          echo "::error::A build failed, so the draft was removed. Nothing was published."
+          exit 1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ needs.plan.outputs.sha }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Write the feed and notes
+        run: |
+          mkdir -p dist/release
+          gh release download "v$VERSION" --dir dist/release
+          python3 scripts/build_release.py --assemble
+          gh release upload "v$VERSION" dist/release/feed.json
+          gh release edit "v$VERSION" --notes-file dist/release/notes.md
+          echo "The draft is ready to review: https://github.com/$GH_REPO/releases" >> "$GITHUB_STEP_SUMMARY"
