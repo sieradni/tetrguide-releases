@@ -5,13 +5,33 @@ TSV read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This portable Windows (64-bit) release is version `0.9.4`. It comes as
-a desktop installer (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
-(`tetrguide-<version>-win-x64.zip`). Both include their own Python runtime,
+This release is version `0.10.0`, for Windows (64-bit) and for Macs with
+Apple Silicon. On Windows it comes as a desktop installer
+(`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
+(`tetrguide-<version>-win-x64.zip`); on a Mac it is a disk image
+(`tetrguide-<version>-macos-arm64.dmg`). Each includes its own Python runtime,
 vision part, search engine and built web page, so you do not need to install
 Python, Node.js or a browser extension.
 
-## Start here
+## Start here (Mac)
+
+You need a Mac with Apple Silicon and macOS 14 or later. This is the first Mac
+release: it was built and checked on GitHub's Macs, so please report anything
+that looks wrong.
+
+1. **Download** the `.dmg` from the official releases page:
+   <https://github.com/sieradni/tetrguide-releases/releases/latest>.
+2. Open it and drag **tetrguide** to **Applications**, then open the app.
+3. **macOS blocks the first start**, because the app is not signed by Apple yet.
+   If you downloaded it from the page above, open **System Settings > Privacy &
+   Security**, scroll down and choose **Open Anyway**.
+4. **To update**, download the new `.dmg` and replace the app. The app tells you
+   when a newer version is out.
+
+The **Using the app** section below applies to the Mac too. The other sections
+are about Windows.
+
+## Start here (Windows)
 
 1. **Download** the installer (recommended) or the zip from the official
    releases page:
@@ -147,4 +167,4 @@ window, your Windows version and the build version from the page header.
 - `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`: licenses and attributions.
 - `VERSION`: the build version shown in the page header.
 
-This build is tetrguide for Windows x64.
+This list describes the Windows package.
