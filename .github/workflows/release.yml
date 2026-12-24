@@ -16,7 +16,7 @@ on:
       ref:
         description: Source branch, tag or full commit
         required: true
-        default: macos-release
+        default: main
       draft:
         description: Create a draft release (off = trial build only)
         type: boolean
