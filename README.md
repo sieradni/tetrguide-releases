@@ -5,7 +5,7 @@ TSV read the board, next queue, hold and active piece, then
 rank the best next placements or search for setup sequences with visual plans.
 No account is needed, and your screenshots stay on your PC.
 
-This release is version `0.11.0`, for Windows (64-bit) and for Macs with
+This release is version `0.12.0`, for Windows (64-bit) and for Macs with
 Apple Silicon. On Windows it comes as a desktop installer
 (`tetrguide-<version>-win-x64-setup.exe`) or a portable zip
 (`tetrguide-<version>-win-x64.zip`); on a Mac it is a disk image
